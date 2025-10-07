@@ -1,45 +1,31 @@
+# Exercício: CRUD em Memória (Camada Controller)
 
-Exercício – CRUD em Memória (Camada Controller)
-Objetivo: Criar uma API REST com CRUD completo (Create, Read, Update, Delete)
- usando apenas a camada Controller e uma lista em memória — sem banco.
+## 🚀 Objetivo do Projeto
 
-Instruções
-Crie o projeto Spring Boot com dependência Spring Web.
+O objetivo deste exercício é criar uma **API REST** completa que implemente as operações **CRUD** (Create, Read, Update, Delete) para a entidade `Produto`.
 
+**Restrição Principal:** O CRUD deve ser implementado utilizando **apenas a camada Controller** e persistindo os dados em uma **lista em memória** (`List<Produto>`), sem a utilização de banco de dados ou outras camadas de serviço/repositório.
 
-- Crie a classe Produto com os campos:
+## 🛠️ Tecnologias e Dependências
 
- Long id, String nome, double preco, int quantidade;
+O projeto deve ser um aplicativo **Spring Boot** utilizando a seguinte dependência principal:
 
-- Crie o ProdutoController com endpoint base /produtos.
-Mantenha os produtos em uma lista:
+* **Spring Web** (para criar a API RESTful).
 
+## 📦 Estrutura da Entidade (`Produto`)
 
- private List<Produto> produtos = new ArrayList<>();
+Crie a classe `Produto` com os seguintes campos:
 
-Endpoints obrigatórios
-Método
-Endpoint
-Descrição
-GET
-/produtos
-Lista todos
-GET
-/produtos/{id}
-Busca por ID
-POST
-/produtos
-Adiciona novo
-PUT
-/produtos/{id}
-Atualiza existente
-DELETE
-/produtos/{id}
-Remove por ID
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| `id` | `Long` | Identificador único do produto. |
+| `nome` | `String` | Nome do produto. |
+| `preco` | `double` | Preço unitário do produto. |
+| `quantidade` | `int` | Quantidade em estoque. |
 
-Use ResponseEntity para retornar status adequados (200, 201, 404).
+## 💻 Implementação do Controller
 
-Adicione uma rota de busca:
- GET /produtos/search?nome=mouse → filtra por nome.
+Crie a classe `ProdutoController` com o endpoint base `/produtos`. O armazenamento dos dados deve ser feito em uma lista interna ao Controller:
 
-Adicionar no github e Anexar apena o repositório na tarefa.
+```java
+private List<Produto> produtos = new ArrayList<>();
